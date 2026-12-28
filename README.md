@@ -14,6 +14,7 @@ Start, pause and stop your local and Docker projects from the menu bar.
 [![release](https://img.shields.io/github/v/release/mahtifarahani/Eskeleh?color=e8731a)](https://github.com/mahtifarahani/Eskeleh/releases/latest)
 [![macOS 14+](https://img.shields.io/badge/macOS-14+-111111?logo=apple)](#-install)
 [![Swift](https://img.shields.io/badge/Swift-native-e8731a?logo=swift&logoColor=white)](Package.swift)
+[![license](https://img.shields.io/github/license/mahtifarahani/Eskeleh?color=111111)](LICENSE)
 
 [Install](#-install) · [What it finds](#-what-it-finds) · [Ports](#-ports) · [Limits](#-limits) · [Work on it](#-work-on-it)
 
@@ -108,6 +109,6 @@ swift test                 # starts and stops its own small servers and containe
 
 <div align="center">
 
-Icons by [Tabler](https://tabler.io/icons), MIT.
+[MIT](LICENSE). Icons by [Tabler](https://tabler.io/icons), also MIT.
 
 </div>
