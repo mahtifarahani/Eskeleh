@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/demo-poster.png">
-  <img src="docs/demo.gif" width="800" alt="The anchor in the menu bar opens a panel of projects. One is started and its icon lights up, its port is changed, then the Running tab shows everything on the Mac, and Stop all turns it off.">
+  <img src="docs/demo.webp" width="800" alt="Two boats fight over berth :3000 on a dark sea. An anchor drops, a pier is built, and every boat gets its own port. Then Eskeleh starts a project, moves it to port 8081 and stops all of them, and the boats light up and go dark with it.">
 </picture>
 
 # Eskeleh
