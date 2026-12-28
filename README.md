@@ -52,11 +52,18 @@ what it is, whether it is running, on which port, and a button to start or stop 
 
 ## 🚀 Install
 
-1. [Download Eskeleh.zip](https://github.com/mahtifarahani/Eskeleh/releases/latest/download/Eskeleh.zip), open it, and
-   move **Eskeleh** to Applications.
-2. Open it. macOS will block it the first time, because the app is not notarized by Apple. Go to
-   **System Settings → Privacy & Security** and click **Open Anyway**.
-3. Click the anchor in the menu bar. It looks in `~/Projects`; choose another folder in settings.
+```bash
+curl -fsSL https://raw.githubusercontent.com/mahtifarahani/Eskeleh/main/install.sh | sh
+```
+
+Then click the anchor in the menu bar. It looks in `~/Projects`; choose another folder in settings. The same command
+updates it later. [install.sh](install.sh) is short, if you want to read it first.
+
+**Prefer to download?** Get [Eskeleh.zip](https://github.com/mahtifarahani/Eskeleh/releases/latest/download/Eskeleh.zip),
+open it and move **Eskeleh** to Applications. macOS blocks it the first time, because the app is not notarized by Apple:
+go to **System Settings → Privacy & Security** and click **Open Anyway**.
+
+To remove it, quit it and delete `Eskeleh.app` and `~/Library/Application Support/Eskeleh`.
 
 It needs macOS 14 or newer, on Apple silicon or Intel. Docker is optional; OrbStack and Docker Desktop both provide it.
 
