@@ -2,16 +2,17 @@
 import PackageDescription
 
 let package = Package(
-    name: "Bandar",
+    name: "Eskeleh",
     platforms: [.macOS(.v14)],
     targets: [
-        .target(name: "BandarModels"),
-        .target(name: "BandarDiscovery", dependencies: ["BandarModels"]),
-        .target(name: "BandarRuntime", dependencies: ["BandarModels"]),
-        .target(name: "BandarUI", dependencies: ["BandarModels"]),
-        .executableTarget(name: "Bandar", dependencies: ["BandarModels", "BandarDiscovery", "BandarRuntime", "BandarUI"]),
-        .testTarget(name: "BandarDiscoveryTests", dependencies: ["BandarDiscovery"]),
-        .testTarget(name: "BandarRuntimeTests", dependencies: ["BandarRuntime"]),
+        .target(name: "EskelehModels"),
+        .target(name: "EskelehDiscovery", dependencies: ["EskelehModels"]),
+        .target(name: "EskelehRuntime", dependencies: ["EskelehModels"]),
+        .target(name: "EskelehUI", dependencies: ["EskelehModels"]),
+        .executableTarget(name: "Eskeleh", dependencies: ["EskelehModels", "EskelehDiscovery", "EskelehRuntime", "EskelehUI"]),
+        .testTarget(name: "EskelehDiscoveryTests", dependencies: ["EskelehDiscovery"]),
+        .testTarget(name: "EskelehRuntimeTests", dependencies: ["EskelehRuntime"]),
+        .testTarget(name: "EskelehUITests", dependencies: ["EskelehUI"]),
     ],
     swiftLanguageModes: [.v5]
 )
