@@ -664,48 +664,13 @@ private actor RuntimeCore {
         }
         guard !localTargets.isEmpty else { return nil }
 
-        let allProcs = chain + listeners
-        let procCWDs = Set(allProcs.compactMap(\.cwd).map { PathMatcher.normalize($0) })
-        let procCmds = allProcs.map { $0.args.joined(separator: " ").lowercased() }
-
-        var best: (id: String, score: Int)?
-        var tied = false
-
-        for target in localTargets {
-            let normTargetWD = PathMatcher.normalize(target.workingDirectory)
-            let wdMatches = procCWDs.contains(normTargetWD)
-            guard wdMatches else { continue }
-
-            let lowerTargetCmd = target.command.lowercased().trimmingCharacters(in: .whitespaces)
-            var score = 0
-
-            // Strong match: exact command appears in an ancestor's args (e.g. `pnpm run dev`)
-            if !lowerTargetCmd.isEmpty && procCmds.contains(where: { $0.contains(lowerTargetCmd) }) {
-                score += 10
-            } else {
-                // Token overlap check (e.g. `pnpm dev` vs `pnpm run dev`, or target name `dev` in `npm run dev`)
-                let tokens = lowerTargetCmd.split(separator: " ").map(String.init).filter { $0 != "run" }
-                if tokens.count >= 2 && procCmds.contains(where: { cmd in tokens.allSatisfy { cmd.contains($0) } }) {
-                    score += 6
-                }
-            }
-
-            if score > 0 {
-                if let currentBest = best {
-                    if score > currentBest.score {
-                        best = (target.id, score)
-                        tied = false
-                    } else if score == currentBest.score {
-                        tied = true
-                    }
-                } else {
-                    best = (target.id, score)
-                }
-            }
-        }
-
-        if tied { return nil }
-        return best?.id
+        let processes = chain + listeners
+        return TargetMatcher.match(
+            localTargets,
+            commands: processes.map(\.args),
+            directories: Set(processes.compactMap(\.cwd).map { PathMatcher.normalize($0) }),
+            ports: Set(listeners.flatMap(\.listeningSockets).map(\.hostPort))
+        )
     }
 
     // MARK: - Start

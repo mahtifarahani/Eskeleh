@@ -39,8 +39,11 @@ public struct RunTarget: Identifiable, Codable, Hashable, Sendable {
     /// Port it uses when nothing is overridden, if it can be determined.
     public var defaultPort: Int?
     public var portStrategy: PortStrategy
+    /// What a package script really runs, e.g. "vite --mode demo". Shown to tell similar targets apart.
+    public var script: String?
 
-    public init(id: String, name: String, kind: TargetKind, workingDirectory: String, command: String, defaultPort: Int?, portStrategy: PortStrategy) {
+    public init(id: String, name: String, kind: TargetKind, workingDirectory: String, command: String, defaultPort: Int?, portStrategy: PortStrategy, script: String? = nil) {
+        self.script = script
         self.id = id; self.name = name; self.kind = kind; self.workingDirectory = workingDirectory
         self.command = command; self.defaultPort = defaultPort; self.portStrategy = portStrategy
     }

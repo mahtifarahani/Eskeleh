@@ -281,7 +281,8 @@ enum NodeDiscovery {
                 workingDirectory: package.directory.path,
                 command: pm.runCommand(script: scriptName),
                 defaultPort: analysis.defaultPort,
-                portStrategy: analysis.portStrategy
+                portStrategy: analysis.portStrategy,
+                script: scriptBody
             )
             return TargetBuildResult(
                 target: target,

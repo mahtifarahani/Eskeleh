@@ -142,7 +142,7 @@ import SwiftUI
         for state in [
             "projects", "hover", "running", "details", "settings", "empty", "missing", "search", "loading",
             "docker",
-            "conflict", "failed", "confirm", "stopall", "busy", "long", "logs",
+            "conflict", "failed", "confirm", "stopall", "siblings", "busy", "long", "logs",
         ] {
             let m = AppModel(discovery: DemoDiscovery(), runtime: DemoRuntime(), demo: true)
             m.projects = DemoDiscovery.projects
@@ -172,6 +172,20 @@ import SwiftUI
                 m.ports[m.projects[1].targets[0].id] = "8081"
             }
             if state == "confirm" { m.confirm = m.snapshot.sessions[1].id }
+            if state == "siblings" {
+                var p = m.projects[0]
+                p.targets[0].script = "vite --mode demo --port 3000 --strictPort"
+                var mock = p.targets[0]
+                mock.id += "mock"
+                mock.name = "dev:mock"
+                mock.script = "vite"
+                p.targets.append(mock)
+                m.projects[0] = p
+                m.snapshot.sessions[0].targetID = p.targets[0].id
+                var second = DemoRuntime.session(p, mock, 3002)
+                second.id = "demo-mock"
+                m.snapshot.sessions.insert(second, at: 1)
+            }
             if state == "stopall" { m.confirm = "all:Active" }
             if state == "busy" { m.busy.insert(m.projects[3].id) }
             if state == "conflict" {

@@ -16,8 +16,20 @@ struct ProjectRow: View {
     @State var folderHover = false
     var highlighted: Bool { hover || m.selected == row.id || m.previewHover == row.id }
     var logo: ProjectLogo? { row.p?.iconPath.flatMap { m.logos[$0] } }
+    /// The project runs more than one thing, so the row has to say which one it is.
+    var hasSiblings: Bool {
+        guard let p = row.p, row.s != nil else { return false }
+        return m.snapshot.sessions.filter { $0.projectID == p.id && !$0.isSystem }.count > 1
+    }
+    func part(_ s: RunSession) -> String { s.docker ? "Docker" : target?.name ?? s.name }
+    var tooltip: String {
+        var lines = [row.name + (row.s.map { " · " + part($0) } ?? "")]
+        if let run = target?.script ?? row.s?.command ?? target?.command { lines.append(run) }
+        if let path = row.s?.workingDirectory ?? target?.workingDirectory ?? row.p?.path { lines.append(shortPath(path)) }
+        return lines.joined(separator: "\n")
+    }
     var label: String {
-        row.name + ", " + (row.s?.state.rawValue ?? "idle") + ", "
+        row.name + ", " + (row.s.map { hasSiblings ? part($0) + ", " : "" } ?? "") + (row.s?.state.rawValue ?? "idle") + ", "
             + (row.s?.location ?? row.p?.tech.rawValue ?? "")
     }
     func age(_ minutes: Int) -> String {
@@ -37,13 +49,14 @@ struct ProjectRow: View {
         }
         var parts = [String]()
         if s.state == .paused { parts.append("Paused") }
-        parts.append(target?.name ?? (row.p == nil || s.name == row.name ? "Local" : s.name))
+        if !hasSiblings { parts.append(target?.name ?? (row.p == nil || s.name == row.name ? "Local" : s.name)) }
         if let date = s.startedAt {
             let minutes = max(0, Int(-date.timeIntervalSinceNow / 60))
             parts.append(age(minutes))
         } else if case .process(let pid) = s.kind {
             parts.append("PID " + String(pid))
         }
+        if hasSiblings, let run = target?.script { parts.append(run) }
         return parts.joined(separator: " · ")
     }
     var body: some View {
@@ -53,17 +66,23 @@ struct ProjectRow: View {
                     HStack(spacing: 10) {
                         ProjectTile(row: row, logo: logo)
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(row.name).font(.system(size: 13, weight: row.s == nil ? .medium : .semibold))
-                                .lineLimit(expanded ? nil : 1).truncationMode(.middle)
-                                .frame(maxWidth: row.s == nil && !expanded ? 212 : nil, alignment: .leading)
+                            HStack(alignment: .firstTextBaseline, spacing: 6) {
+                                Text(row.name).font(.system(size: 13, weight: row.s == nil ? .medium : .semibold))
+                                    .lineLimit(expanded ? nil : 1).truncationMode(.middle)
+                                    .frame(maxWidth: row.s == nil && !expanded ? 212 : nil, alignment: .leading)
+                                if let s = row.s, hasSiblings {
+                                    Text(part(s)).font(.system(size: 13)).foregroundStyle(.secondary).lineLimit(1)
+                                        .layoutPriority(1)
+                                }
+                            }
                             if let s = row.s {
-                                Text(subtitle(s)).lineLimit(1).truncationMode(.middle).font(.system(size: 11))
-                                    .foregroundStyle(.secondary)
+                                Text(subtitle(s)).lineLimit(1).truncationMode(hasSiblings ? .tail : .middle)
+                                    .font(.system(size: 11)).foregroundStyle(.secondary)
                             }
                         }
                         Spacer(minLength: 0)
                     }.contentShape(Rectangle())
-                }.buttonStyle(.plain).help(label).accessibilityLabel(label).accessibilityHint(
+                }.buttonStyle(.plain).help(tooltip).accessibilityLabel(label).accessibilityHint(
                     expanded ? "Hide details" : "Show details")
                 if let s = row.s {
                     if let port = s.ports.first { portLink(port.hostPort).padding(.leading, 14) }
@@ -216,6 +235,11 @@ struct ProjectRow: View {
             if let command = row.s?.command ?? target?.command {
                 field("Command") {
                     Text(command).font(.system(size: 11, design: .monospaced)).textSelection(.enabled)
+                }
+            }
+            if let script = target?.script {
+                field("Runs") {
+                    Text(script).font(.system(size: 11, design: .monospaced)).textSelection(.enabled)
                 }
             }
             if let s = row.s {
