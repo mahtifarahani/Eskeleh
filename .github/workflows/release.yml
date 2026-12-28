@@ -1,0 +1,17 @@
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - run: swift test --skip RuntimeIntegrationTests
+      - run: VERSION="${GITHUB_REF_NAME#v}" ./scripts/build-app.sh --zip
+      - run: gh release create "$GITHUB_REF_NAME" dist/Eskeleh.zip --title "Eskeleh ${GITHUB_REF_NAME#v}" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

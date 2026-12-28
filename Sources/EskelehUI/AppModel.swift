@@ -107,7 +107,7 @@ import ServiceManagement
                 loading = false
                 tick?()
                 logs = logs.filter { $0.key == expanded }
-                if open, let s = snapshot.sessions.first(where: { $0.id == expanded }), s.isManaged {
+                if open, let s = snapshot.sessions.first(where: { $0.id == expanded }), s.isManaged || s.docker {
                     logs[s.id] = await runtime.logs(s, lines: 8)
                 }
             } while pending

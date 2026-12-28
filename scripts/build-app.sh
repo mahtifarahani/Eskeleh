@@ -1,15 +1,20 @@
 #!/bin/zsh
-# Builds dist/Eskeleh.app. With --install, also copies it to /Applications and opens it.
+# Builds dist/Eskeleh.app.
+#   --install  also copies it to /Applications and opens it
+#   --zip      builds for Apple silicon and Intel, and makes dist/Eskeleh.zip
+# VERSION=1.2.3 sets the version.
 set -euo pipefail
 cd "${0:A:h}/.."
 
 NAME=Eskeleh
 ID=io.github.mahtifarahani.eskeleh
-VERSION=0.1.0
+VERSION=${VERSION:-0.1.0}
 APP=dist/$NAME.app
 
-swift build -c release --product $NAME
-BIN=$(swift build -c release --show-bin-path)/$NAME
+BUILD=(-c release)
+[[ "${1:-}" == "--zip" ]] && BUILD+=(--arch arm64 --arch x86_64 --scratch-path .build-universal)
+swift build $BUILD --product $NAME
+BIN=$(swift build $BUILD --show-bin-path)/$NAME
 
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
@@ -36,6 +41,12 @@ PLIST
 codesign --force --sign - "$APP"
 codesign --verify --strict "$APP"
 echo "Built $APP"
+
+if [[ "${1:-}" == "--zip" ]]; then
+  rm -f "dist/$NAME.zip"
+  ditto -c -k --keepParent "$APP" "dist/$NAME.zip"
+  echo "Built dist/$NAME.zip"
+fi
 
 if [[ "${1:-}" == "--install" ]]; then
   pkill -x $NAME || true
