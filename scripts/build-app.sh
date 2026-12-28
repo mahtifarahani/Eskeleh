@@ -19,6 +19,7 @@ BIN=$(swift build $BUILD --show-bin-path)/$NAME
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN" "$APP/Contents/MacOS/$NAME"
+strip -x "$APP/Contents/MacOS/$NAME"
 cp -R Resources/Icons "$APP/Contents/Resources/Icons"
 cp Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 cat > "$APP/Contents/Info.plist" <<PLIST

@@ -80,9 +80,12 @@ import SwiftUI
     }
     func schedule() {
         timer?.invalidate()
-        timer = Timer.scheduledTimer(withTimeInterval: model.open ? 2 : 5, repeats: true) { [weak self] _ in
+        // Closed, only the count shows, so it can wait. The tolerance lets macOS group wake-ups.
+        let interval: TimeInterval = model.open ? 2 : 15
+        timer = Timer.scheduledTimer(withTimeInterval: interval, repeats: true) { [weak self] _ in
             Task { @MainActor in self?.model.refresh() }
         }
+        timer?.tolerance = interval / 5
     }
     @objc func refresh() { model.refresh(true) }
     @objc func quit() { NSApp.terminate(nil) }
