@@ -15,8 +15,6 @@ Start, pause and stop your local and Docker projects from the menu bar.
 [![macOS 14+](https://img.shields.io/badge/macOS-14+-111111?logo=apple)](#-install)
 [![Swift](https://img.shields.io/badge/Swift-native-e8731a?logo=swift&logoColor=white)](Package.swift)
 
-### [⬇ Download for Mac](https://github.com/mahtifarahani/Eskeleh/releases/latest/download/Eskeleh.zip)
-
 [Install](#-install) · [What it finds](#-what-it-finds) · [Ports](#-ports) · [Limits](#-limits) · [Work on it](#-work-on-it)
 
 </div>
@@ -58,10 +56,6 @@ curl -fsSL https://raw.githubusercontent.com/mahtifarahani/Eskeleh/main/install.
 
 Then click the anchor in the menu bar. It looks in `~/Projects`; choose another folder in settings. The same command
 updates it later. [install.sh](install.sh) is short, if you want to read it first.
-
-**Prefer to download?** Get [Eskeleh.zip](https://github.com/mahtifarahani/Eskeleh/releases/latest/download/Eskeleh.zip),
-open it and move **Eskeleh** to Applications. macOS blocks it the first time, because the app is not notarized by Apple:
-go to **System Settings → Privacy & Security** and click **Open Anyway**.
 
 To remove it, quit it and delete `Eskeleh.app` and `~/Library/Application Support/Eskeleh`.
 
